@@ -43,53 +43,53 @@
     }
 
         # ---- DB: leave commented out until lesson 03.07 ----
-    #
-    # resource "azurerm_postgresql_flexible_server" "n8n_db" {
-    #   # He used "psql-n8n-mercury". Server names are global, so add your suffix.
-    #   name                = "psql-n8n-mercury-<suffix>"
-    #   resource_group_name = azurerm_resource_group.aks.name
-    #   location            = azurerm_resource_group.aks.location
-    #   zone                = "2" # use the zone Azure gave you in Section 02, or delete this line if your region has no zones
-    #
-    #   administrator_login    = "n8nadmin"
-    #   administrator_password = "n8n-password-123"
-    #
-    #   sku_name   = "B_Standard_B1ms"
-    #   storage_mb = 32768
-    #   version    = "16"
-    #
-    #   backup_retention_days = 7
-    #
-    #   # Allow Azure services to access (needed for AKS)
-    #   public_network_access_enabled = true
-    # }
-    #
-    # resource "azurerm_postgresql_flexible_server_configuration" "disable_ssl" {
-    #   name      = "require_secure_transport"
-    #   server_id = azurerm_postgresql_flexible_server.n8n_db.id
-    #   value     = "OFF"
-    # }
-    #
-    # resource "azurerm_postgresql_flexible_server_database" "n8n" {
-    #   name      = "n8n"
-    #   server_id = azurerm_postgresql_flexible_server.n8n_db.id
-    # }
-    #
-    # resource "azurerm_postgresql_flexible_server_firewall_rule" "allow_azure_services" {
-    #   name             = "AllowAzureServices"
-    #   server_id        = azurerm_postgresql_flexible_server.n8n_db.id
-    #   start_ip_address = "0.0.0.0"
-    #   end_ip_address   = "0.0.0.0"
-    # }
-    #
-    # output "db_host" {
-    #   value = azurerm_postgresql_flexible_server.n8n_db.fqdn
-    # }
-    #
-    # output "db_name" {
-    #   value = azurerm_postgresql_flexible_server_database.n8n.name
-    # }
-    #
-    # output "db_user" {
-    #   value = azurerm_postgresql_flexible_server.n8n_db.administrator_login
-    # }
+    
+    resource "azurerm_postgresql_flexible_server" "n8n_db" {
+      # He used "psql-n8n-mercury". Server names are global, so add your suffix.
+      name                = "psql-n8n-mercury-har"
+      resource_group_name = azurerm_resource_group.aks.name
+      location            = azurerm_resource_group.aks.location
+      zone                = "2" # use the zone Azure gave you in Section 02, or delete this line if your region has no zones
+    
+      administrator_login    = "n8nadmin"
+      administrator_password = "n8n-password-123"
+    
+      sku_name   = "B_Standard_B1ms"
+      storage_mb = 32768
+      version    = "16"
+    
+      backup_retention_days = 7
+    
+      # Allow Azure services to access (needed for AKS)
+      public_network_access_enabled = true
+    }
+    
+    resource "azurerm_postgresql_flexible_server_configuration" "disable_ssl" {
+      name      = "require_secure_transport"
+      server_id = azurerm_postgresql_flexible_server.n8n_db.id
+      value     = "OFF"
+    }
+    
+    resource "azurerm_postgresql_flexible_server_database" "n8n" {
+      name      = "n8n"
+      server_id = azurerm_postgresql_flexible_server.n8n_db.id
+    }
+    
+    resource "azurerm_postgresql_flexible_server_firewall_rule" "allow_azure_services" {
+      name             = "AllowAzureServices"
+      server_id        = azurerm_postgresql_flexible_server.n8n_db.id
+      start_ip_address = "0.0.0.0"
+      end_ip_address   = "0.0.0.0"
+    }
+    
+    output "db_host" {
+      value = azurerm_postgresql_flexible_server.n8n_db.fqdn
+    }
+    
+    output "db_name" {
+      value = azurerm_postgresql_flexible_server_database.n8n.name
+    }
+    
+    output "db_user" {
+      value = azurerm_postgresql_flexible_server.n8n_db.administrator_login
+    }
